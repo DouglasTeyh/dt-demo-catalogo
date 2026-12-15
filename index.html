@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vitrine da Mata | Cosméticos e beleza em Palmares, PE</title>
+<meta name="description" content="Catálogo de cosméticos e beleza em Palmares, PE. Monte seu pedido e envie pelo WhatsApp. Projeto demonstrativo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--verde:#234434;--verde2:#173325;--salvia:#9db8a4;--creme:#f7f1e5;--papel:#fdfaf3;--barro:#c2693f;--barro2:#a4532c;--texto:#26332a;--suave:#6d7a6e;--linha:#ddd2bd}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+html,body{overflow-x:clip}section[id]{scroll-margin-top:150px}
+body{font-family:"Jost",system-ui,sans-serif;background:var(--creme);color:var(--texto);line-height:1.55;overflow-x:hidden}
+img{display:block;max-width:100%}a{color:inherit}button{font:inherit}
+.wrap{width:min(1180px,92%);margin:0 auto}
+.demo-tag{position:fixed;left:14px;bottom:14px;z-index:70;background:var(--verde);color:var(--creme);font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.45rem .8rem;border-radius:999px;box-shadow:0 8px 24px rgba(23,51,37,.35)}
+.aviso{background:var(--verde);color:var(--creme);text-align:center;font-size:.85rem;font-weight:500;padding:.55rem 1rem;letter-spacing:.04em}
+.aviso strong{color:#f2c894}
+header{position:sticky;top:0;z-index:50;background:rgba(247,241,229,.96);border-bottom:1px solid var(--linha)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.9rem 0}
+.logo{text-decoration:none;line-height:1}
+.logo .nome{font-family:"Cormorant Garamond",serif;font-size:1.9rem;font-weight:700;color:var(--verde)}
+.logo .nome em{color:var(--barro)}
+.logo small{display:block;font-size:.62rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--suave);margin-top:.15rem}
+.menu-links{display:flex;gap:1.7rem;align-items:center}
+.menu-links a{text-decoration:none;font-weight:500;color:var(--texto)}
+.menu-links a:hover{color:var(--barro2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;background:var(--verde);color:#fff;border:0;cursor:pointer;text-decoration:none;font-weight:600;font-size:.98rem;padding:.85rem 1.6rem;border-radius:999px;transition:transform .2s,background .2s}
+.btn:hover{background:var(--verde2);transform:translateY(-2px)}
+.btn.barro{background:var(--barro)}.btn.barro:hover{background:var(--barro2)}
+.btn.linha{background:transparent;border:1.5px solid var(--verde);color:var(--verde)}
+.btn.linha:hover{background:var(--verde);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.sacola-btn{position:relative;display:inline-flex;align-items:center;gap:.5rem;background:var(--barro);color:#fff;border:0;cursor:pointer;font-weight:600;padding:.65rem 1.15rem;border-radius:999px}
+.sacola-btn .cont{position:absolute;top:-7px;right:-7px;background:var(--verde);color:#fff;font-size:.72rem;font-weight:700;min-width:22px;height:22px;border-radius:999px;display:grid;place-items:center;padding:0 5px;border:2px solid var(--creme)}
+/* hero editorial */
+.hero{padding:4.5rem 0 5rem;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:3.5rem;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:.6rem;font-size:.74rem;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--barro2)}
+.eyebrow::before{content:"";width:34px;height:1.5px;background:var(--barro)}
+h1{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:clamp(3rem,6.4vw,5.2rem);line-height:1.02;color:var(--verde2);margin:1rem 0 1.2rem}
+h1 em{font-style:italic;color:var(--barro)}
+h2{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:clamp(2.3rem,4.6vw,3.4rem);line-height:1.05;color:var(--verde2);margin:.7rem 0 .8rem}
+.hero .lead{font-size:1.12rem;color:var(--suave);max-width:32rem}
+.hero-acoes{display:flex;gap:.9rem;flex-wrap:wrap;margin-top:2rem}
+.hero-notas{display:flex;gap:2rem;flex-wrap:wrap;margin-top:2.6rem}
+.hero-notas div{border-left:2px solid var(--barro);padding-left:.9rem}
+.hero-notas strong{display:block;font-family:"Cormorant Garamond",serif;font-size:1.45rem;color:var(--verde)}
+.hero-notas span{font-size:.85rem;color:var(--suave)}
+.hero-arte{position:relative;justify-self:center;width:min(430px,100%)}
+.arco{border-radius:999px 999px 22px 22px;overflow:hidden;background:var(--salvia);aspect-ratio:4/5.1}
+.arco img{width:100%;height:112%;object-fit:cover}
+.hero-arte .cartao{position:absolute;left:-58px;bottom:44px;background:var(--papel);border:1px solid var(--linha);border-radius:16px;padding:1rem 1.15rem;box-shadow:0 20px 44px rgba(38,51,42,.16);max-width:225px}
+.hero-arte .cartao strong{font-family:"Cormorant Garamond",serif;font-size:1.25rem;color:var(--verde);display:block;line-height:1.15}
+.hero-arte .cartao span{font-size:.86rem;color:var(--suave)}
+.selo-gira{position:absolute;right:-26px;top:26px;width:104px;height:104px}
+.selo-gira>svg{width:100%;height:100%}.selo-gira .centro svg{width:26px;height:26px}
+.selo-gira text{font-size:10.5px;font-weight:700;letter-spacing:.22em;fill:var(--verde);text-transform:uppercase}
+.selo-gira .centro{position:absolute;inset:0;display:grid;place-items:center;color:var(--barro)}
+/* barra de busca e filtros */
+.ferramentas{position:sticky;top:75px;z-index:40;background:var(--creme);padding:1.1rem 0 .9rem;border-bottom:1px solid var(--linha)}
+.ferramentas-linha{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+.busca{flex:1 1 260px;position:relative}
+.busca svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--suave)}
+.busca input{width:100%;font:inherit;font-size:1rem;color:var(--texto);background:var(--papel);border:1.5px solid var(--linha);border-radius:999px;padding:.8rem 1.1rem .8rem 2.8rem;outline:none}
+.busca input:focus{border-color:var(--verde)}
+.chips{display:flex;gap:.55rem;flex-wrap:wrap}
+.chip{cursor:pointer;background:transparent;border:1.5px solid var(--verde);color:var(--verde);font-weight:600;font-size:.92rem;padding:.55rem 1.15rem;border-radius:999px;transition:all .2s}
+.chip:hover{border-color:var(--barro);color:var(--barro2)}
+.chip.ativo{background:var(--verde);color:#fff}
+/* catalogo */
+.secao{padding:4.5rem 0}
+.sec-cabeca{max-width:42rem;margin-bottom:1rem}
+.sec-cabeca p{color:var(--suave)}
+.resultado-info{font-size:.92rem;color:var(--suave);margin:1.2rem 0 1.6rem}
+.grade{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+.produto{background:var(--papel);border:1px solid var(--linha);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.produto:hover{transform:translateY(-5px);box-shadow:0 22px 42px rgba(38,51,42,.14)}
+.produto .foto{position:relative;background:var(--salvia);aspect-ratio:1/1;overflow:hidden}
+.produto:nth-child(3n+2) .foto{aspect-ratio:1/1.12}
+.produto .foto img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.produto:hover .foto img{transform:scale(1.06)}
+.produto .etiqueta{position:absolute;left:12px;top:12px;background:var(--barro);color:#fff;font-size:.68rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;padding:.3rem .65rem;border-radius:999px}
+.produto .etiqueta.verde{background:var(--verde)}
+.produto .corpo{padding:1.1rem 1.15rem 1.2rem;display:flex;flex-direction:column;flex:1}
+.produto .categoria{font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--barro2)}
+.produto h3{font-family:"Cormorant Garamond",serif;font-size:1.42rem;font-weight:700;color:var(--verde2);line-height:1.12;margin:.3rem 0 .35rem}
+.produto .desc{font-size:.9rem;color:var(--suave);flex:1}
+.produto .preco-linha{display:flex;align-items:baseline;gap:.6rem;margin:.9rem 0}
+.produto .preco{font-size:1.28rem;font-weight:700;color:var(--verde)}
+.produto .preco-antigo{font-size:.92rem;color:var(--suave);text-decoration:line-through}
+.produto .add{width:100%;background:var(--verde);color:#fff;border:0;cursor:pointer;font-weight:600;padding:.75rem;border-radius:999px;transition:background .2s}
+.produto .add:hover{background:var(--barro)}
+.produto .add.adicionado{background:var(--barro)}
+.vazio{display:none;text-align:center;padding:3.5rem 1rem;border:1.5px dashed var(--linha);border-radius:20px;color:var(--suave)}
+.vazio strong{font-family:"Cormorant Garamond",serif;font-size:1.6rem;color:var(--verde);display:block;margin-bottom:.4rem}
+/* como funciona */
+.como{background:var(--verde);color:var(--creme)}
+.como h2{color:#fff}.como .eyebrow{color:#f2c894}.como .eyebrow::before{background:#f2c894}
+.passos{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem;margin-top:2.8rem}
+.passo{border-top:1px solid rgba(247,241,229,.3);padding-top:1.4rem}
+.passo .num{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:3rem;color:#f2c894;line-height:1}
+.passo h3{font-family:"Cormorant Garamond",serif;font-size:1.55rem;font-weight:700;margin:.7rem 0 .45rem}
+.passo p{color:#cfdccf;font-size:.97rem}
+/* sobre e entrega */
+.sobre-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:3.5rem;align-items:center}
+.sobre-foto{border-radius:22px 999px 22px 22px;overflow:hidden;background:var(--salvia);aspect-ratio:4/4.4}
+.sobre-foto img{width:100%;height:112%;object-fit:cover}
+.sobre-texto p{color:var(--suave);margin-bottom:1rem}
+.lista-loja{list-style:none;margin-top:1.6rem}
+.lista-loja li{display:flex;justify-content:space-between;gap:1rem;padding:.75rem 0;border-bottom:1px dashed var(--linha);font-size:.98rem}
+.lista-loja li span{color:var(--suave)}.lista-loja li strong{color:var(--verde);text-align:right}
+/* gaveta do pedido */
+.fundo{position:fixed;inset:0;background:rgba(23,51,37,.55);z-index:80;opacity:0;pointer-events:none;transition:opacity .3s}
+.fundo.aberto{opacity:1;pointer-events:auto}
+.gaveta{position:fixed;top:0;right:0;height:100dvh;width:min(430px,94vw);background:var(--papel);z-index:90;transform:translateX(105%);transition:transform .38s cubic-bezier(.32,.72,.24,1);display:flex;flex-direction:column;box-shadow:-24px 0 60px rgba(23,51,37,.3)}
+.gaveta.aberta{transform:translateX(0)}
+.gaveta-topo{display:flex;align-items:center;justify-content:space-between;padding:1.3rem 1.4rem;border-bottom:1px solid var(--linha)}
+.gaveta-topo h3{font-family:"Cormorant Garamond",serif;font-size:1.7rem;color:var(--verde2)}
+.fechar{background:var(--creme);border:1px solid var(--linha);width:38px;height:38px;border-radius:50%;cursor:pointer;display:grid;place-items:center;color:var(--verde)}
+.gaveta-corpo{flex:1;overflow-y:auto;padding:1.2rem 1.4rem}
+.gaveta-vazia{text-align:center;color:var(--suave);padding:2.5rem .5rem}
+.gaveta-vazia strong{font-family:"Cormorant Garamond",serif;font-size:1.5rem;color:var(--verde);display:block;margin-bottom:.4rem}
+.linha-pedido{display:flex;gap:.9rem;padding:1rem 0;border-bottom:1px dashed var(--linha)}
+.linha-pedido .mini{width:62px;height:62px;border-radius:12px;overflow:hidden;background:var(--salvia);flex:none}
+.linha-pedido .mini img{width:100%;height:100%;object-fit:cover}
+.linha-pedido h4{font-family:"Cormorant Garamond",serif;font-size:1.18rem;color:var(--verde2);line-height:1.15}
+.linha-pedido .unit{font-size:.86rem;color:var(--suave)}
+.qtd{display:inline-flex;align-items:center;gap:.15rem;border:1.5px solid var(--linha);border-radius:999px;margin-top:.45rem}
+.qtd button{width:30px;height:30px;border:0;background:transparent;cursor:pointer;font-size:1.05rem;color:var(--verde);font-weight:700}
+.qtd span{min-width:24px;text-align:center;font-weight:700}
+.linha-pedido .direita{margin-left:auto;text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:.4rem}
+.linha-pedido .sub{font-weight:700;color:var(--verde)}
+.remover{background:none;border:0;cursor:pointer;color:var(--barro2);font-size:.84rem;font-weight:600;text-decoration:underline}
+.campo{margin-top:1.1rem}
+.campo label{display:block;font-weight:600;font-size:.88rem;margin-bottom:.4rem}
+.campo input,.campo select{width:100%;font:inherit;color:var(--texto);background:#fff;border:1.5px solid var(--linha);border-radius:12px;padding:.72rem .9rem;outline:none}
+.campo input:focus,.campo select:focus{border-color:var(--verde)}
+.gaveta-rodape{border-top:1px solid var(--linha);padding:1.25rem 1.4rem 1.5rem;background:var(--creme)}
+.totais div{display:flex;justify-content:space-between;font-size:.97rem;padding:.25rem 0;color:var(--suave)}
+.totais .total{font-size:1.2rem;font-weight:700;color:var(--verde2);border-top:1px dashed var(--linha);margin-top:.5rem;padding-top:.7rem}
+.gaveta-rodape .btn{width:100%;margin-top:1rem;padding:1rem}
+.gaveta-rodape small{display:block;text-align:center;color:var(--suave);margin-top:.7rem;font-size:.82rem}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,80px);z-index:95;background:var(--verde);color:#fff;font-weight:600;font-size:.93rem;padding:.8rem 1.3rem;border-radius:999px;box-shadow:0 16px 36px rgba(23,51,37,.35);opacity:0;transition:all .35s;pointer-events:none;max-width:92vw;text-align:center}.toast.mostrar{transform:translate(-50%,0);opacity:1}
+footer{background:var(--verde2);color:#cfdccf;padding:3.5rem 0 5.5rem}
+.rodape-grid{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap}
+footer .logo .nome{color:#fff}footer p{font-size:.93rem;max-width:23rem;margin-top:.8rem}
+.rodape-links{display:flex;flex-direction:column;gap:.5rem}
+.rodape-links a{text-decoration:none}.rodape-links a:hover{color:#fff}
+.rodape-fim{margin-top:2.6rem;padding-top:1.4rem;border-top:1px solid rgba(247,241,229,.18);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.85rem}
+@media(max-width:1024px){.grade{grid-template-columns:repeat(3,1fr)}.hero-arte .cartao{left:-10px}.selo-gira{right:0}}
+@media(max-width:820px){
+.menu-links a{display:none}.ferramentas{top:71px}section[id]{scroll-margin-top:140px}
+.hero{padding:3rem 0 4rem}.hero-grid{grid-template-columns:1fr;gap:3rem}
+.hero-arte{width:min(380px,92%)}.selo-gira{right:-6px}
+.grade{grid-template-columns:repeat(2,1fr);gap:1rem}
+.passos{grid-template-columns:1fr;gap:1.8rem}
+.sobre-grid{grid-template-columns:1fr}.sobre-foto{aspect-ratio:16/11;border-radius:22px 120px 22px 22px}
+.secao{padding:3.5rem 0}}
+@media(max-width:480px){
+.grade{grid-template-columns:1fr 1fr;gap:.8rem}
+.produto .corpo{padding:.9rem}.produto h3{font-size:1.22rem}.produto .desc{display:none}
+.hero-acoes .btn{width:100%}.hero-arte .cartao{left:8px;bottom:14px;max-width:200px}
+.logo .nome{font-size:1.4rem;white-space:nowrap}.logo small{letter-spacing:.18em;white-space:nowrap}.sacola-btn{padding:.6rem .9rem;white-space:nowrap;font-size:.92rem}.nav{padding:.7rem 0}}
+</style>
+</head>
+<body>
+<div class="demo-tag">Projeto demonstrativo</div>
+<div class="aviso">Entrega em Palmares e região · <strong>frete grátis em pedidos a partir de R$ 99</strong></div>
+
+<header><div class="wrap nav">
+<a class="logo" href="#inicio"><span class="nome">Vitrine <em>da Mata</em></span><small>Cosméticos · Palmares, PE</small></a>
+<nav class="menu-links">
+<a href="#catalogo">Catálogo</a><a href="#como">Como pedir</a><a href="#loja">A loja</a>
+<button class="sacola-btn" id="abrirSacola" type="button" aria-label="Abrir meu pedido">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+Meu pedido<span class="cont" id="contSacola">0</span></button>
+</nav></div></header>
+
+<section class="hero" id="inicio"><div class="wrap hero-grid">
+<div>
+<span class="eyebrow">Beleza com cheiro de Mata Sul</span>
+<h1>Seu ritual de beleza, <em>sem sair de casa.</em></h1>
+<p class="lead">Pele, cabelo, maquiagem e perfumes escolhidos a dedo aqui em Palmares. Monte o pedido no catálogo e finalize pelo WhatsApp, do seu jeito.</p>
+<div class="hero-acoes">
+<a class="btn barro" href="#catalogo">Ver o catálogo</a>
+<a class="btn linha" href="#como">Como funciona</a>
+</div>
+<div class="hero-notas">
+<div><strong>Entrega no dia</strong><span>pedidos até às 16h em Palmares</span></div>
+<div><strong>Pix ou cartão</strong><span>pagamento na confirmação</span></div>
+<div><strong>Atendimento local</strong><span>gente daqui, para você</span></div>
+</div></div>
+<div class="hero-arte">
+<div class="arco"><img id="heroImg" src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=1000&q=80" alt="Produtos de maquiagem em tons suaves" onerror="this.style.display='none'"></div>
+<div class="selo-gira" aria-hidden="true">
+<svg viewBox="0 0 104 104"><defs><path id="circulo" d="M52,52 m-40,0 a40,40 0 1,1 80,0 a40,40 0 1,1 -80,0"/></defs>
+<text><textPath href="#circulo">Vitrine da Mata · Palmares · PE · </textPath></text></svg>
+<div class="centro"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 4 13c0-4 3-8 8-10 3-1.2 6-1.5 8-1.5 0 2-.3 5-1.5 8C16.5 14 14 17 11 20z"/><path d="M4 21c4-6 8-10 12-12"/></svg></div>
+</div>
+<div class="cartao"><strong>Kit pele radiante</strong><span>sérum, hidratante e protetor com preço especial no catálogo.</span></div>
+</div></div></section>
+
+<section class="secao" id="catalogo" style="padding-top:1rem"><div class="wrap">
+<div class="sec-cabeca reveal"><span class="eyebrow">Catálogo</span><h2>Escolha, monte e peça pelo WhatsApp</h2>
+<p>Use a busca ou filtre por categoria. Ao tocar em adicionar, o item entra no seu pedido e você confere tudo antes de enviar.</p></div>
+
+<div class="ferramentas">
+<div class="ferramentas-linha">
+<div class="busca">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg>
+<input id="busca" type="search" placeholder="Buscar produto, ex.: sérum, batom, máscara..." aria-label="Buscar produto">
+</div>
+<div class="chips" id="chips">
+<button class="chip ativo" data-cat="todos" type="button">Todos</button>
+<button class="chip" data-cat="Pele" type="button">Pele</button>
+<button class="chip" data-cat="Cabelo" type="button">Cabelo</button>
+<button class="chip" data-cat="Maquiagem" type="button">Maquiagem</button>
+<button class="chip" data-cat="Perfumes" type="button">Perfumes</button>
+<button class="chip" data-cat="Corpo" type="button">Corpo</button>
+</div></div></div>
+
+<p class="resultado-info" id="resultadoInfo"></p>
+<div class="grade" id="grade"></div>
+<div class="vazio" id="vazio"><strong>Nada por aqui com esse nome.</strong>Tente outra palavra ou volte para a categoria Todos.<br><button class="btn linha" id="limparFiltros" type="button" style="margin-top:1.1rem">Limpar busca e filtros</button></div>
+</div></section>
+
+<section class="secao como" id="como"><div class="wrap">
+<span class="eyebrow reveal">Como pedir</span>
+<h2 class="reveal">Três passos e o pedido chega na loja</h2>
+<div class="passos">
+<div class="passo reveal"><div class="num">um</div><h3>Monte seu pedido</h3><p>Navegue pelo catálogo, filtre por categoria e adicione o que quiser. Dá para ajustar as quantidades na sacola.</p></div>
+<div class="passo reveal"><div class="num">dois</div><h3>Confira e envie</h3><p>Ao finalizar, a mensagem do pedido já vai montada para o WhatsApp da loja, com itens, quantidades e total.</p></div>
+<div class="passo reveal"><div class="num">três</div><h3>Combine a entrega</h3><p>A equipe confirma a disponibilidade, o pagamento e o melhor horário de entrega ou retirada em Palmares.</p></div>
+</div></div></section>
+
+<section class="secao" id="loja"><div class="wrap sobre-grid">
+<div class="sobre-foto reveal"><img id="lojaImg" src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1100&q=80" alt="Cliente recebendo maquiagem em loja de beleza" onerror="this.style.display='none'"></div>
+<div class="sobre-texto reveal">
+<span class="eyebrow">A loja</span>
+<h2>Uma vitrine feita para a mulher da Mata Sul</h2>
+<p>A Vitrine da Mata nasceu em Palmares com uma ideia simples: produto bom, preço justo e atendimento que conhece você pelo nome. Nada de comprar no escuro.</p>
+<p>Se ficar em dúvida sobre o tom da base ou o tratamento certo para o seu cabelo, chama no WhatsApp que a gente ajuda a escolher antes de fechar o pedido.</p>
+<ul class="lista-loja">
+<li><span>Endereço</span><strong>Rua da Aurora, 118, Centro, Palmares, PE</strong></li>
+<li><span>Horário</span><strong>Seg a sáb, 8h às 18h</strong></li>
+<li><span>Entrega em Palmares</span><strong>R$ 7,00 · grátis a partir de R$ 99</strong></li>
+<li><span>Retirada na loja</span><strong>Sem custo, no mesmo dia</strong></li>
+<li><span>Pagamento</span><strong>Pix, cartão e dinheiro</strong></li>
+</ul>
+</div></div></section>
+
+<footer><div class="wrap">
+<div class="rodape-grid">
+<div><a class="logo" href="#inicio"><span class="nome">Vitrine <em>da Mata</em></span><small style="color:#9db8a4">Cosméticos · Palmares, PE</small></a>
+<p>Catálogo demonstrativo de loja de cosméticos e beleza. Marca, produtos e preços fictícios, criados para apresentação.</p></div>
+<nav class="rodape-links"><a href="#catalogo">Catálogo</a><a href="#como">Como pedir</a><a href="#loja">A loja</a></nav>
+<div class="rodape-links"><span style="color:#fff;font-weight:600">Visite</span>
+<span>Rua da Aurora, 118, Centro<br>Palmares, PE</span><span>Seg a sáb, 8h às 18h</span></div>
+</div>
+<div class="rodape-fim"><span>Vitrine da Mata · Projeto demonstrativo, marca fictícia.</span><span>Pedido pelo WhatsApp com número fictício nesta demonstração.</span></div>
+</div></footer>
+
+<div class="toast" id="toast" role="status"></div>
+<div class="fundo" id="fundo"></div>
+<aside class="gaveta" id="gaveta" aria-label="Meu pedido">
+<div class="gaveta-topo"><h3>Meu pedido</h3>
+<button class="fechar" id="fecharSacola" type="button" aria-label="Fechar pedido">
+<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+<div class="gaveta-corpo">
+<div id="itensPedido"></div>
+<div id="dadosPedido">
+<div class="campo"><label for="nomeCliente">Seu nome</label><input id="nomeCliente" type="text" placeholder="Como podemos te chamar?" autocomplete="name"></div>
+<div class="campo"><label for="formaEntrega">Entrega ou retirada</label>
+<select id="formaEntrega"><option value="entrega">Entrega em Palmares</option><option value="retirada">Retirada na loja</option></select></div>
+<div class="campo" id="campoBairro"><label for="bairro">Bairro</label><input id="bairro" type="text" placeholder="Ex.: Centro, Santa Luzia, Quilombo..."></div>
+<div class="campo"><label for="pagamento">Forma de pagamento</label>
+<select id="pagamento"><option>Pix</option><option>Cartão na entrega</option><option>Dinheiro</option></select></div>
+</div></div>
+<div class="gaveta-rodape">
+<div class="totais">
+<div><span>Subtotal</span><span id="subtotal">R$ 0,00</span></div>
+<div><span>Entrega</span><span id="valorEntrega">R$ 0,00</span></div>
+<div class="total"><span>Total</span><span id="total">R$ 0,00</span></div>
+</div>
+<a class="btn barro" id="enviarWhats" href="#catalogo" rel="noopener">
+<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+<span id="enviarRotulo">Voltar ao catálogo</span></a>
+<div id="confirmacaoPedido" role="status" style="display:none;margin-top:1rem;background:var(--menta,#e7f3ec);background:#e7f3ec;color:var(--verde2);border-radius:12px;padding:.85rem 1rem;font-size:.92rem;font-weight:600"></div>
+<small>Nesta demonstração, o número é fictício e nenhum pedido real é feito.</small>
+</div></aside>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+var NUMERO_WHATS="5581900000000";
+var PRODUTOS=[
+{id:1,nome:"Sérum facial vitamina C",cat:"Pele",desc:"Ilumina e uniformiza o tom. Frasco conta-gotas de 30 ml, para uso diário.",preco:59.90,antigo:74.90,etiqueta:"Oferta",img:"https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=700&q=80"},
+{id:2,nome:"Hidratante facial toque seco",cat:"Pele",desc:"Hidrata sem pesar, indicado para pele mista e oleosa. Pote de 50 g.",preco:44.90,antigo:0,etiqueta:"",img:"https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=700&q=80"},
+{id:3,nome:"Protetor solar FPS 60",cat:"Pele",desc:"Proteção alta com acabamento invisível, não deixa o rosto branco.",preco:52.90,antigo:0,etiqueta:"Mais vendido",img:"https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=700&q=80"},
+{id:4,nome:"Máscara capilar de reconstrução",cat:"Cabelo",desc:"Recupera fios danificados por química e calor. Pote de 300 g.",preco:39.90,antigo:49.90,etiqueta:"Oferta",img:"https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=700&q=80"},
+{id:5,nome:"Óleo reparador de pontas",cat:"Cabelo",desc:"Brilho imediato e frizz controlado, sem pesar. Frasco de 60 ml.",preco:34.90,antigo:0,etiqueta:"",img:"https://images.unsplash.com/photo-1526947425960-945c6e72858f?auto=format&fit=crop&w=700&q=80"},
+{id:6,nome:"Kit shampoo e condicionador",cat:"Cabelo",desc:"Limpeza suave para o dia a dia, com extrato de babosa. 300 ml cada.",preco:54.90,antigo:0,etiqueta:"Novo",img:"https://images.unsplash.com/photo-1556228578-8c89e6adf883?auto=format&fit=crop&w=700&q=80"},
+{id:7,nome:"Batom matte longa duração",cat:"Maquiagem",desc:"Cor intensa que não craquela. Tons do nude ao vermelho fechado.",preco:27.90,antigo:0,etiqueta:"Mais vendido",img:"https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=700&q=80"},
+{id:8,nome:"Base líquida cobertura média",cat:"Maquiagem",desc:"Acabamento natural e tons pensados para a pele brasileira.",preco:49.90,antigo:59.90,etiqueta:"Oferta",img:"https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=700&q=80"},
+{id:9,nome:"Paleta de sombras terrosas",cat:"Maquiagem",desc:"Nove cores matte e cintilantes para o dia e para a noite.",preco:64.90,antigo:0,etiqueta:"",img:"https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=700&q=80"},
+{id:10,nome:"Perfume floral da mata",cat:"Perfumes",desc:"Notas de jasmim, peônia e almíscar. Frasco de 75 ml.",preco:119.90,antigo:139.90,etiqueta:"Oferta",img:"https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=700&q=80"},
+{id:11,nome:"Body splash refrescante",cat:"Perfumes",desc:"Perfume leve para depois do banho, cheiro de fruta e flor.",preco:36.90,antigo:0,etiqueta:"Novo",img:"https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=700&q=80"},
+{id:13,nome:"Kit pele radiante",cat:"Pele",desc:"Sérum vitamina C, hidratante toque seco e protetor FPS 60 em uma caixa só.",preco:129.90,antigo:157.70,etiqueta:"Kit",img:"https://images.unsplash.com/photo-1556228578-8c89e6adf883?auto=format&fit=crop&w=700&q=80"},
+{id:12,nome:"Hidratante corporal karité",cat:"Corpo",desc:"Pele macia o dia todo, com manteiga de karité. Frasco de 400 ml.",preco:42.90,antigo:0,etiqueta:"",img:"https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=700&q=80"}];
+
+var pedido={};
+var categoriaAtiva="todos";
+function moeda(v){return v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});}
+function semAcento(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");}
+
+var grade=document.getElementById("grade"),vazio=document.getElementById("vazio"),info=document.getElementById("resultadoInfo");
+function renderProdutos(animar){
+var termo=semAcento(document.getElementById("busca").value.trim());
+var filtrados=PRODUTOS.filter(function(p){
+var okCat=categoriaAtiva==="todos"||p.cat===categoriaAtiva;
+var okBusca=!termo||semAcento(p.nome+" "+p.cat+" "+p.desc).indexOf(termo)>-1;
+return okCat&&okBusca;});
+info.textContent=filtrados.length===1?"1 produto encontrado.":filtrados.length+" produtos no catálogo.";
+vazio.style.display=filtrados.length?"none":"block";
+grade.innerHTML=filtrados.map(function(p){
+var etiqueta=p.etiqueta?'<span class="etiqueta'+(p.etiqueta==="Novo"?" verde":"")+'">'+p.etiqueta+"</span>":"";
+var antigo=p.antigo?'<span class="preco-antigo">'+moeda(p.antigo)+"</span>":"";
+var naSacola=pedido[p.id]?' adicionado':"";
+var rotulo=pedido[p.id]?"Adicionado ("+pedido[p.id]+") · adicionar mais":"Adicionar ao pedido";
+return '<article class="produto"><div class="foto">'+etiqueta+'<img src="'+p.img+'" alt="'+p.nome+'" loading="lazy" onerror="this.style.display=\'none\'"></div>'+
+'<div class="corpo"><span class="categoria">'+p.cat+'</span><h3>'+p.nome+'</h3><p class="desc">'+p.desc+'</p>'+
+'<div class="preco-linha"><span class="preco">'+moeda(p.preco)+"</span>"+antigo+"</div>"+
+'<button class="add'+naSacola+'" type="button" data-add="'+p.id+'">'+rotulo+"</button></div></article>";}).join("");
+grade.querySelectorAll("[data-add]").forEach(function(b){b.addEventListener("click",function(){adicionar(+b.dataset.add);});});
+if(animar!==false&&window.gsap){gsap.fromTo("#grade .produto",{y:26,opacity:0},{y:0,opacity:1,duration:.55,stagger:.05,ease:"power2.out",overwrite:true,
+scrollTrigger:undefined});}
+}
+document.getElementById("busca").addEventListener("input",function(){renderProdutos(false);});
+document.getElementById("limparFiltros").addEventListener("click",function(){
+document.getElementById("busca").value="";categoriaAtiva="todos";
+document.querySelectorAll(".chip").forEach(function(c){c.classList.toggle("ativo",c.dataset.cat==="todos");});
+renderProdutos();});
+var toastTimer;
+function mostrarToast(texto){var t=document.getElementById("toast");t.textContent=texto;t.classList.add("mostrar");
+clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("mostrar");},2400);}
+document.querySelectorAll(".chip").forEach(function(chip){chip.addEventListener("click",function(){
+document.querySelectorAll(".chip").forEach(function(c){c.classList.remove("ativo");});
+chip.classList.add("ativo");categoriaAtiva=chip.dataset.cat;renderProdutos();});});
+
+function adicionar(id){pedido[id]=(pedido[id]||0)+1;atualizarPedido();renderProdutos(false);
+var p=PRODUTOS.find(function(x){return x.id===id;});mostrarToast(p.nome+" entrou na sua sacola.");
+if(window.gsap){gsap.fromTo("#abrirSacola",{scale:1},{scale:1.12,duration:.14,yoyo:true,repeat:1,ease:"power2.out"});}}
+function mudarQtd(id,delta){pedido[id]=(pedido[id]||0)+delta;if(pedido[id]<=0)delete pedido[id];atualizarPedido();renderProdutos(false);}
+function remover(id){delete pedido[id];atualizarPedido();renderProdutos(false);}
+
+function totais(){
+var subtotal=0,qtd=0;
+Object.keys(pedido).forEach(function(id){var p=PRODUTOS.find(function(x){return x.id===+id;});
+subtotal+=p.preco*pedido[id];qtd+=pedido[id];});
+var forma=document.getElementById("formaEntrega").value;
+var entrega=0;
+if(qtd>0&&forma==="entrega")entrega=subtotal>=99?0:7;
+return{subtotal:subtotal,entrega:entrega,total:subtotal+entrega,qtd:qtd,forma:forma};}
+
+function atualizarPedido(){
+var t=totais();
+document.getElementById("contSacola").textContent=t.qtd;
+var caixa=document.getElementById("itensPedido");
+if(t.qtd===0){
+caixa.innerHTML='<div class="gaveta-vazia"><strong>Sua sacola está vazia.</strong>Volte ao catálogo e adicione os produtos que você quer.</div>';
+document.getElementById("dadosPedido").style.display="none";
+}else{
+document.getElementById("dadosPedido").style.display="block";
+caixa.innerHTML=Object.keys(pedido).map(function(id){
+var p=PRODUTOS.find(function(x){return x.id===+id;});
+return '<div class="linha-pedido"><div class="mini"><img src="'+p.img+'" alt="" onerror="this.style.display=\'none\'"></div>'+
+'<div><h4>'+p.nome+'</h4><span class="unit">'+moeda(p.preco)+' cada</span><br>'+
+'<span class="qtd"><button type="button" data-menos="'+p.id+'" aria-label="Diminuir">-</button><span>'+pedido[id]+'</span>'+
+'<button type="button" data-mais="'+p.id+'" aria-label="Aumentar">+</button></span></div>'+
+'<div class="direita"><span class="sub">'+moeda(p.preco*pedido[id])+'</span>'+
+'<button class="remover" type="button" data-remover="'+p.id+'">remover</button></div></div>';}).join("");
+caixa.querySelectorAll("[data-mais]").forEach(function(b){b.addEventListener("click",function(){mudarQtd(+b.dataset.mais,1);});});
+caixa.querySelectorAll("[data-menos]").forEach(function(b){b.addEventListener("click",function(){mudarQtd(+b.dataset.menos,-1);});});
+caixa.querySelectorAll("[data-remover]").forEach(function(b){b.addEventListener("click",function(){remover(+b.dataset.remover);});});
+}
+document.getElementById("subtotal").textContent=moeda(t.subtotal);
+document.getElementById("valorEntrega").textContent=t.qtd===0?moeda(0):(t.entrega===0?"Grátis":moeda(t.entrega));
+document.getElementById("total").textContent=moeda(t.total);
+document.getElementById("campoBairro").style.display=t.forma==="entrega"?"block":"none";
+montarLinkWhats(t);
+}
+
+function montarLinkWhats(t){
+var botao=document.getElementById("enviarWhats");
+document.getElementById("enviarRotulo").textContent=t.qtd===0?"Voltar ao catálogo":"Enviar pedido pelo WhatsApp";
+if(t.qtd===0){botao.href="#catalogo";botao.removeAttribute("target");return;}
+var nome=document.getElementById("nomeCliente").value.trim();
+var bairro=document.getElementById("bairro").value.trim();
+var pagamento=document.getElementById("pagamento").value;
+var linhas=[];
+linhas.push("Olá, Vitrine da Mata! Quero fazer um pedido pelo catálogo:");
+linhas.push("");
+Object.keys(pedido).forEach(function(id){
+var p=PRODUTOS.find(function(x){return x.id===+id;});
+linhas.push(pedido[id]+"x "+p.nome+" ("+moeda(p.preco*pedido[id])+")");});
+linhas.push("");
+linhas.push("Subtotal: "+moeda(t.subtotal));
+linhas.push("Entrega: "+(t.forma==="retirada"?"retirada na loja":(t.entrega===0?"grátis":moeda(t.entrega))));
+linhas.push("Total: "+moeda(t.total));
+linhas.push("Pagamento: "+pagamento);
+if(nome)linhas.push("Nome: "+nome);
+if(t.forma==="entrega"&&bairro)linhas.push("Bairro: "+bairro);
+linhas.push("");
+linhas.push("Podem confirmar a disponibilidade, por favor?");
+botao.href="https://wa.me/"+NUMERO_WHATS+"?text="+encodeURIComponent(linhas.join("\n"));
+botao.setAttribute("target","_blank");
+}
+["nomeCliente","bairro","pagamento","formaEntrega"].forEach(function(id){
+document.getElementById(id).addEventListener("input",atualizarPedido);
+document.getElementById(id).addEventListener("change",atualizarPedido);});
+
+var gaveta=document.getElementById("gaveta"),fundo=document.getElementById("fundo");
+function abrir(){gaveta.classList.add("aberta");fundo.classList.add("aberto");document.body.style.overflow="hidden";}
+function fechar(){gaveta.classList.remove("aberta");fundo.classList.remove("aberto");document.body.style.overflow="";}
+document.getElementById("abrirSacola").addEventListener("click",abrir);
+document.getElementById("fecharSacola").addEventListener("click",fechar);
+fundo.addEventListener("click",fechar);
+document.addEventListener("keydown",function(e){if(e.key==="Escape")fechar();});
+document.getElementById("enviarWhats").addEventListener("click",function(){
+var t=totais();
+if(t.qtd===0){fechar();return;}
+var conf=document.getElementById("confirmacaoPedido");
+conf.style.display="block";
+conf.textContent="Pedido montado com "+t.qtd+(t.qtd===1?" item":" itens")+" ("+moeda(t.total)+"). Abrimos o WhatsApp com a mensagem pronta para você conferir e enviar. Nesta demonstração o número é fictício.";});
+
+renderProdutos();
+atualizarPedido();
+
+if(window.gsap&&window.ScrollTrigger){gsap.registerPlugin(ScrollTrigger);
+gsap.from(".hero .eyebrow, .hero h1, .hero .lead, .hero-acoes, .hero-notas",{y:34,opacity:0,duration:.9,stagger:.12,ease:"power3.out",delay:.1});
+gsap.from(".hero-arte",{y:56,opacity:0,duration:1.05,ease:"power3.out",delay:.3});
+gsap.to("#heroImg",{yPercent:-10,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
+gsap.to(".selo-gira>svg",{rotation:360,duration:26,ease:"none",repeat:-1});
+gsap.utils.toArray(".reveal").forEach(function(el){gsap.from(el,{y:42,opacity:0,duration:.9,ease:"power3.out",scrollTrigger:{trigger:el,start:"top 86%"}});});
+gsap.to("#lojaImg",{yPercent:-10,ease:"none",scrollTrigger:{trigger:"#loja",start:"top bottom",end:"bottom top",scrub:true}});
+gsap.utils.toArray(".passo").forEach(function(el,i){gsap.from(el,{y:50,opacity:0,duration:.8,delay:i*.12,ease:"power3.out",scrollTrigger:{trigger:".passos",start:"top 82%"}});});}
+</script>
+</body>
+</html>
